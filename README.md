@@ -13,8 +13,9 @@ curl -X POST http://localhost:8080/audit-log \
 curl "http://localhost:8080/audit-log?actor_id=42"
 ```
 
-The app runs pending migrations on startup, then serves on `:8080`. See
-`curl/flow.md` for a full walkthrough.
+The app runs pending migrations on startup, then serves on `:8080`.
+
+See `curl/flow.md` for a full walkthrough.
 
 ## Endpoints
 
@@ -54,6 +55,3 @@ go generate ./...   # regenerate repository and service mocks
   on `created_at` to exercise the `id DESC` tiebreak) that must land every
   row exactly once with no gaps or duplicates, plus a past-the-last-page
   request; both endpoints' envelope and validation errors.
-
-The repository and integration tests own the database. Run them against a
-scratch Postgres, not one holding data you care about.
