@@ -1,8 +1,7 @@
 # golang-sqlx
 
-Fiber + `jmoiron/sqlx` + Postgres reference: the sqlx (no-ORM) counterpart
-to `golang-postgresql`, same entity and endpoints, hand-written SQL
-instead of GORM's query builder.
+Fiber + `jmoiron/sqlx` + Postgres reference: the hand-written-SQL
+counterpart to `golang-postgresql`, same entity and endpoints.
 
 ## Run
 
@@ -36,11 +35,6 @@ See `curl/flow.md` for full request/response examples.
    `created_at` are ordered by a small in-memory sort rather than the
    index alone. Correctness is unaffected: the query's `id DESC` tiebreak
    still produces a strict order.
-
-The repository adapter (`repository/auditlog_db.go`) is hand-written SQL
-against `*sqlx.DB`: named-parameter queries, `QueryRowxContext`/`StructScan`
-for the `INSERT ... RETURNING`, `GetContext`/`SelectContext` for reads. No
-query builder, no ORM.
 
 ## Tests
 
